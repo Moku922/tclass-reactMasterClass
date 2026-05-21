@@ -1,0 +1,40 @@
+name: Lint
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # Fetches full git history so commitlint can parse diff hashes correctly
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 11 # Aligns with your local v11 package configuration
+
+      - name: Use Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: "pnpm" # Keeps runner execution cycles blazing fast via global caching
+
+      - name: Install dependencies
+        # Grants explicit security permissions for your native compilation tools to execute
+        run: pnpm install --only-built-dependencies=esbuild,lightningcss,unrs-resolver
+
+      - name: Lint
+        run: pnpm run format # Invokes your format pipeline check script
+
+      - name: Install commitlint dependencies
+        run: pnpm add -D conventional-changelog-conventionalcommits @commitlint/cli
+
+      - name: Validate PR commits with commitlint
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch origin ${{ github.event.pull_request.base.ref }} ${{ github.event.pull_request.head.ref }}
+          pnpm commitlint --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
