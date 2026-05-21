@@ -2,6 +2,13 @@ Welcome to your new TanStack Start app!
 
 # Getting Started
 
+do and use it
+
+```bash
+pnpm install
+git init
+```
+
 To run this application:
 
 ```bash
