@@ -1,7 +1,7 @@
 import { access } from "node:fs";
 
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Boxes, Rocket } from "lucide-react";
+import { Boxes, MousePointer, Rocket } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -29,6 +29,16 @@ const modules = [
       "border-indigo-200 bg-indigo-50 hover:border-indigo-300 hover:bg-indigo-100",
     badge: "System Design",
     external: true,
+  },
+  {
+    title: "Interactivity",
+    description:
+      "Learn event handling, state updates, conditional rendering, and dynamic UI patterns.",
+    to: "/interactivity",
+    icon: MousePointer,
+    accent:
+      "border-emerald-200 bg-emerald-50 hover:border-emerald-300 hover:bg-emerald-100",
+    badge: "UI Logic",
   },
 ];
 
