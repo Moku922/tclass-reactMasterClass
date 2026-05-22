@@ -1,5 +1,7 @@
+import { access } from "node:fs";
+
 import { Link, createFileRoute } from "@tanstack/react-router";
-import { Rocket, Route as RouteIcon } from "lucide-react";
+import { Boxes, Rocket } from "lucide-react";
 
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -15,6 +17,17 @@ const modules = [
     accent:
       "border-blue-200 bg-blue-50 hover:border-blue-300 hover:bg-blue-100",
     badge: "Production",
+    external: true,
+  },
+  {
+    title: "Scaling",
+    description:
+      "Learn how large applications scale across teams, systems, and infrastructure.",
+    href: "https://link.excalidraw.com/readonly/2048B6UWNCZcG5R5Xbja?darkMode=true",
+    icon: Boxes,
+    accent:
+      "border-indigo-200 bg-indigo-50 hover:border-indigo-300 hover:bg-indigo-100",
+    badge: "System Design",
     external: true,
   },
 ];
